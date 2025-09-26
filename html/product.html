@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تفاصيل المنتج - Barhom store</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">Barhom store</h1>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="cart.html">السلة</a></li>
+          <li><a href="about.html">عن المتجر</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="prodDetail" class="product-detail">
+      <img id="prodImg" class="detail-img" src="../images/" alt="منتج">
+      <div class="detail-info">
+        <h2 id="prodTitle">اسم المنتج</h2>
+        <p id="prodDesc">وصف المنتج التفصيلي يظهر هنا.</p>
+        <p id="prodPrice" class="price">السعر: $0</p>
+        <button id="addToCartBtn" class="btn">أضف للسلة</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p>&copy; Barhom store 2025</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const prod = params.get('prod') || 'soldering';
+      const products = {
+        soldering: {title:'كاوية لحام', img:'../images/images8.jpeg', desc:'كاوية قابلة للضبط لعمليات اللحام الدقيقة.', price:15},
+        flux: {title:'فلكس', img:'../images/images (1).jpeg', desc:'مادة لتحسين تدفق القصدير.', price:5},
+        wire: {title:'قصدير لحام', img:'../images/images (2).jpeg', desc:'سلك قصدير للحام الدقيق.', price:8},
+        screwdriver: {title:'مفك براغي دقيق', img:'../images/images (3).jpeg', desc:'طقم مفكات صغيرة.', price:12},
+        magnifier: {title:'عدسة مكبرة مع إضاءة', img:'../images/images (4).jpeg', desc:'عدسة مع إضاءة للعمل بدقة.', price:20},
+        pump: {title:'جهاز شفط القصدير', img:'../images/images (5).jpeg', desc:'أداة لإزالة القصدير بسهولة.', price:10},
+        tape: {title:'شريط كابتون', img:'../images/images (6).jpeg', desc:'شريط عازل حراري للحماية أثناء اللحام.', price:6},
+        brush: {title:'فرش تنظيف لوحات', img:'../images/images (7).jpeg', desc:'فرشاة لتنظيف البورد.', price:4},
+        multimeter: {title:'جهاز قياس متعدد', img:'../images/images9.webp', desc:'لقياس الفولت والتيار والمقاومة.', price:25},
+        thermal: {title:'معجون حراري', img:'../images/images (1).webp', desc:'معجون لتحسين التبريد الحراري.', price:7}
+      };
+
+      const p = products[prod] || products['soldering'];
+      document.getElementById('prodTitle').textContent = p.title;
+      document.getElementById('prodDesc').textContent = p.desc;
+      document.getElementById('prodPrice').textContent = 'السعر: $' + p.price;
+      document.getElementById('prodImg').src = p.img;
+
+      document.getElementById('addToCartBtn').addEventListener('click', function(){
+        let cart = JSON.parse(localStorage.getItem('techfix_cart') || '[]');
+        const title = p.title;
+        let id = '1';
+        for (const key in products){
+          if (products[key].title === title) {
+            id = Object.keys(products).indexOf(key) + 1;
+            break;
+          }
+        }
+        const found = cart.find(i=>i.id==id);
+        if (found) found.qty++;
+        else cart.push({id:id, qty:1});
+        localStorage.setItem('techfix_cart', JSON.stringify(cart));
+        alert('تمت إضافة المنتج إلى السلة (محلياً).');
+      });
+    })();
+  </script>
+</body>
+</html>

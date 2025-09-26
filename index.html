@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Barhom store- الصفحة الرئيسية</title>
+  <!-- تعديل الرابط -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">Barhom store</h1>
+      <nav>
+        <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">الرئيسية</a></li>
+          <li><a href="html/products.html">المنتجات</a></li>
+          <li><a href="html/cart.html">السلة</a></li>
+          <li><a href="html/about.html">عن المتجر</a></li>
+          <li><a href="html/login.html">تسجيل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>أدوات صيانة وإصلاح الهواتف</h2>
+      <p>كل ما يحتاجه الفني أو الطالب من معدات وإكسسوارات صيانة الهواتف.</p>
+      <a class="btn" href="html/products.html">تسوق الآن</a>
+    </section>
+
+    <section class="features">
+      <article>
+        <h3>معدات موثوقة</h3>
+        <p>أدوات مختارة بعناية لعمليات اللحام والقياس والتنظيف.</p>
+      </article>
+      <article>
+        <h3>دعم ومعلومات</h3>
+        <p>ملاحظات بسيطة عن استخدام كل أداة لمساعدة الطلاب.</p>
+      </article>
+      <article>
+        <h3>سعر مناسب</h3>
+        <p>أسعار تعليمية تناسب مشاريع الطلاب والتدريب.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Barhom store - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- تعديل الرابط -->
+  <script src="js/main.js"></script>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>

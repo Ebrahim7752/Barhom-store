@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>سلة المشتريات - barhom store</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">barhom store</h1>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="cart.html" class="active">السلة</a></li>
+          <li><a href="about.html">عن المتجر</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>سلة المشتريات</h2>
+
+    <div id="cartEmpty" class="cart-empty">
+      <p>السلة فارغة الآن.</p>
+      <a class="btn" href="products.html">اذهب للمنتجات</a>
+    </div>
+
+    <div id="cartList" class="cart-list" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>المنتج</th><th>الكمية</th><th>السعر</th><th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <p id="cartTotal">الإجمالي: $0</p>
+      <button id="checkoutBtn" class="btn">إتمام الطلب</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container"><p>&copy; 2025 barhom store</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
